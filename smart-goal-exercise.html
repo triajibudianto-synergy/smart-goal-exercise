@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>SMART Goal Exercise – Synergy Performa Training and Consulting</title>
+  <style>
+    :root {
+      --primary: #1a3c5e;
+      --accent: #c8923c;
+      --border: #d0d5dc;
+      --bg-light: #f8f9fb;
+      --text: #2c2c2c;
+      --text-light: #5a5a5a;
+      --white: #ffffff;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --radius: 8px;
+      --font-main: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: #e8ecf1;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* A4 container */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--white);
+      box-shadow: var(--shadow), 0 8px 32px rgba(0, 0, 0, 0.10);
+      border-radius: 4px;
+      padding: 18mm 16mm 20mm 16mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6mm;
+      page-break-after: auto;
+    }
+
+    /* Logo area top right */
+    .logo-area {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      margin-bottom: 2mm;
+    }
+    .logo-img {
+      max-height: 48px;
+      max-width: 160px;
+      object-fit: contain;
+    }
+    .logo-fallback {
+      display: none;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      text-align: right;
+      line-height: 1.3;
+      border: 2px solid var(--primary);
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: #fafbfc;
+    }
+    .logo-fallback span {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--text-light);
+    }
+    .logo-fallback.visible {
+      display: inline-block;
+    }
+    .logo-img.hidden {
+      display: none;
+    }
+
+    /* Main title – now larger & bolder */
+    .main-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 5mm;
+      margin-bottom: 1mm;
+    }
+
+    /* Identity row */
+    .identity-row {
+      display: flex;
+      gap: 5mm;
+      flex-wrap: wrap;
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 5mm 7mm;
+      border: 1px solid var(--border);
+    }
+    .identity-field {
+      flex: 1 1 130px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .identity-field label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-light);
+    }
+    .identity-field input {
+      border: none;
+      border-bottom: 1.5px solid var(--border);
+      background: transparent;
+      padding: 5px 2px;
+      font-size: 13px;
+      font-family: var(--font-main);
+      color: var(--text);
+      width: 100%;
+    }
+    .identity-field input:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Section headers */
+    .section-header {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: #eef2f7;
+      padding: 3.5mm 5mm;
+      border-radius: 4px;
+      border-left: 4px solid var(--accent);
+      margin-bottom: 1mm;
+    }
+
+    /* Problem split – two vertical fields */
+    .problem-split {
+      display: flex;
+      flex-direction: column;
+      gap: 5mm;
+    }
+    .problem-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+    .problem-item label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .problem-item label span {
+      font-size: 16px;
+    }
+    .problem-item textarea {
+      width: 100%;
+      min-height: 28mm;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6mm;
+      font-size: 13px;
+      font-family: var(--font-main);
+      color: var(--text);
+      resize: vertical;
+      line-height: 1.6;
+      background: #fdfdfe;
+    }
+    .problem-item textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 146, 60, 0.06);
+    }
+
+    /* SMART breakdown – single column */
+    .smart-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5mm;
+    }
+    .smart-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 5mm 6mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      width: 100%;
+    }
+    .smart-card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 146, 60, 0.05);
+    }
+    .smart-card .smart-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .smart-label .icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .smart-card .smart-hint {
+      font-size: 9.5px;
+      color: #777;
+      line-height: 1.4;
+    }
+    .smart-card textarea {
+      width: 100%;
+      min-height: 22mm;
+      border: 1.5px solid #e0e4ea;
+      border-radius: 5px;
+      padding: 4mm;
+      font-size: 12px;
+      font-family: var(--font-main);
+      color: var(--text);
+      resize: vertical;
+      line-height: 1.5;
+      background: #fff;
+    }
+    .smart-card textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Goal statement */
+    .goal-statement-area {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+    .goal-statement-area textarea {
+      width: 100%;
+      min-height: 38mm;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 7mm;
+      font-size: 13px;
+      font-family: var(--font-main);
+      color: var(--text);
+      resize: vertical;
+      line-height: 1.6;
+      background: #fefefe;
+    }
+    .goal-statement-area textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(200, 146, 60, 0.07);
+    }
+
+    .hint-text {
+      font-size: 10px;
+      color: #888;
+      margin-top: 2mm;
+      font-style: italic;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 4mm;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2mm;
+    }
+    .btn {
+      padding: 3.5mm 8mm;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      font-family: var(--font-main);
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .btn-save {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-save:hover {
+      background: #0f2b48;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(26, 60, 94, 0.25);
+    }
+    .btn-reset {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+    .btn-reset:hover {
+      background: #f5f7fa;
+    }
+
+    /* Footer */
+    .sheet-footer {
+      text-align: center;
+      font-size: 7px;
+      color: #b0b5bd;
+      margin-top: auto;
+      padding-top: 4mm;
+      font-style: italic;
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .a4-sheet {
+        width: 210mm;
+        min-height: 297mm;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 12mm 12mm 16mm 12mm;
+        page-break-after: always;
+        margin: 0 auto;
+      }
+      .btn-row {
+        display: none;
+      }
+      textarea, input {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        background: #fff !important;
+      }
+      .smart-card {
+        break-inside: avoid;
+      }
+      .sheet-footer {
+        font-size: 6.5px;
+        position: fixed;
+        bottom: 6mm;
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+    }
+
+    /* Mobile responsiveness */
+    @media screen and (max-width: 800px) {
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 12mm 8mm 16mm 8mm;
+        gap: 4mm;
+      }
+      .main-title {
+        font-size: 22px;
+        font-weight: 800;
+        padding-bottom: 3mm;
+      }
+      .identity-row {
+        gap: 4mm;
+        padding: 4mm 5mm;
+      }
+      .section-header {
+        font-size: 11px;
+      }
+      .problem-item textarea {
+        min-height: 24mm;
+      }
+      .smart-card textarea {
+        min-height: 18mm;
+      }
+      .goal-statement-area textarea {
+        min-height: 30mm;
+      }
+      .logo-img {
+        max-height: 36px;
+      }
+    }
+    @media screen and (max-width: 420px) {
+      .a4-sheet {
+        padding: 8mm 5mm 12mm 5mm;
+      }
+      .identity-field {
+        flex: 1 1 100%;
+      }
+      .btn-row {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="a4-sheet" id="exerciseSheet">
+
+    <!-- Logo (top right) -->
+    <div class="logo-area">
+      <img class="logo-img" id="logoImage"
+           src="https://synergyperforma.com/wp-content/uploads/2024/01/logo-synergy-performa.png"
+           alt="Synergy Performa Logo"
+           onerror="handleLogoError()">
+      <div class="logo-fallback" id="logoFallback">
+        SYNERGY PERFORMA
+        <span>Training &amp; Consulting</span>
+      </div>
+    </div>
+
+    <!-- Main Title – LARGER & BOLD -->
+    <div class="main-title">SMART GOAL EXERCISE</div>
+
+    <!-- Identity -->
+    <div class="identity-row">
+      <div class="identity-field">
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" placeholder="Isi nama lengkap Anda">
+      </div>
+      <div class="identity-field">
+        <label for="perusahaan">Perusahaan</label>
+        <input type="text" id="perusahaan" placeholder="Isi nama perusahaan">
+      </div>
+      <div class="identity-field">
+        <label for="departemen">Departemen</label>
+        <input type="text" id="departemen" placeholder="Isi departemen / divisi">
+      </div>
+    </div>
+
+    <!-- Problem Identification – split into two points with icons -->
+    <div class="section-header">🔍 1. Problem Identification – Identifikasi Masalah</div>
+    <div class="problem-split">
+      <div class="problem-item">
+        <label><span>❓</span> Masalah Utama atau Area yang Ingin Ditingkatkan?</label>
+        <textarea id="problemUtama" placeholder="Jelaskan masalah utama atau area yang ingin diperbaiki / ditingkatkan..."></textarea>
+      </div>
+      <div class="problem-item">
+        <label><span>❗</span> Mengapa hal ini penting untuk segera diatasi? Apa dampaknya?</label>
+        <textarea id="problemAlasan" placeholder="Jelaskan urgensi dan dampak jika tidak segera diselesaikan..."></textarea>
+      </div>
+    </div>
+
+    <!-- SMART Goals Breakdown – single column, with icons -->
+    <div class="section-header">🧩 2. SMART Goals Breakdown – Uraian SMART Goals</div>
+    <div class="smart-grid">
+      <!-- S -->
+      <div class="smart-card">
+        <div class="smart-label"><span class="icon">🎯</span> S – SPECIFIC <span style="font-weight:400;color:#888;">(Spesifik)</span></div>
+        <div class="smart-hint">Apa yang ingin dicapai? Jelaskan secara spesifik, jelas, dan tidak ambigu. Fokus pada satu hasil utama.</div>
+        <textarea placeholder="Tuliskan tujuan secara spesifik di sini..."></textarea>
+      </div>
+      <!-- M -->
+      <div class="smart-card">
+        <div class="smart-label"><span class="icon">📏</span> M – MEASURABLE <span style="font-weight:400;color:#888;">(Terukur)</span></div>
+        <div class="smart-hint">Bagaimana mengukur keberhasilannya? Tentukan indikator kuantitatif atau kualitatif yang dapat diverifikasi.</div>
+        <textarea placeholder="Tuliskan metrik atau indikator keberhasilan..."></textarea>
+      </div>
+      <!-- A -->
+      <div class="smart-card">
+        <div class="smart-label"><span class="icon">👤</span> A – ASSIGNABLE <span style="font-weight:400;color:#888;">(Dapat Ditugaskan)</span></div>
+        <div class="smart-hint">Siapa yang bertanggung jawab? Sebutkan individu atau tim yang akan memimpin dan melaksanakan pencapaian tujuan.</div>
+        <textarea placeholder="Tuliskan penanggung jawab dan perannya..."></textarea>
+      </div>
+      <!-- R (Realistic) -->
+      <div class="smart-card">
+        <div class="smart-label"><span class="icon">✅</span> R – REALISTIC <span style="font-weight:400;color:#888;">(Realistis)</span></div>
+        <div class="smart-hint">Apakah dapat dicapai? Pastikan tujuan realistis dengan mempertimbangkan sumber daya, kemampuan, dan batasan yang ada.</div>
+        <textarea placeholder="Tuliskan justifikasi mengapa tujuan ini realistis..."></textarea>
+      </div>
+      <!-- R (Relevant) -->
+      <div class="smart-card">
+        <div class="smart-label"><span class="icon">🔗</span> R – RELEVANT <span style="font-weight:400;color:#888;">(Relevan)</span></div>
+        <div class="smart-hint">Apakah selaras? Pastikan tujuan ini relevan dan mendukung sasaran strategis organisasi atau tim yang lebih besar.</div>
+        <textarea placeholder="Tuliskan keterkaitan dengan sasaran organisasi..."></textarea>
+      </div>
+      <!-- T -->
+      <div class="smart-card">
+        <div class="smart-label"><span class="icon">⏰</span> T – TIME-RELATED <span style="font-weight:400;color:#888;">(Berbatas Waktu)</span></div>
+        <div class="smart-hint">Kapan batas waktunya? Tetapkan tenggat waktu yang jelas, termasuk milestone jika diperlukan.</div>
+        <textarea placeholder="Tuliskan tenggat waktu dan milestone utama..."></textarea>
+      </div>
+    </div>
+
+    <!-- Goal Statement with icon -->
+    <div class="section-header">📌 3. Rumusan Tujuan – Goal Statement</div>
+    <div class="goal-statement-area">
+      <textarea id="goalStatement" placeholder="Rumuskan tujuan akhir dalam satu pernyataan yang menggabungkan seluruh elemen SMART di atas. Pastikan ringkas, kuat, dan mudah dikomunikasikan."></textarea>
+      <div class="hint-text">Gabungkan seluruh elemen SMART menjadi satu pernyataan tujuan yang utuh dan ringkas.</div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-row">
+      <button class="btn btn-save" onclick="saveAsPDF()">📥 Simpan sebagai PDF</button>
+      <button class="btn btn-reset" onclick="resetForm()">🔄 Kosongkan Form</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="sheet-footer">
+      adapted from “There’s a S.M.A.R.T. Way to Write Management’s Goals and Objectives” by George T. Doran
+    </div>
+  </div>
+
+  <script>
+    // Logo fallback
+    function handleLogoError() {
+      document.getElementById('logoImage')?.classList.add('hidden');
+      document.getElementById('logoFallback')?.classList.add('visible');
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      const img = document.getElementById('logoImage');
+      if (img) {
+        if (img.complete && img.naturalWidth === 0) handleLogoError();
+        else {
+          const timeout = setTimeout(() => { if (!img.complete || img.naturalWidth === 0) handleLogoError(); }, 4000);
+          img.addEventListener('load', () => { clearTimeout(timeout); document.getElementById('logoFallback')?.classList.remove('visible'); img.classList.remove('hidden'); });
+          img.addEventListener('error', () => { clearTimeout(timeout); handleLogoError(); });
+        }
+      }
+    });
+
+    // Save as PDF
+    function saveAsPDF() {
+      const btnRow = document.querySelector('.btn-row');
+      if (btnRow) btnRow.style.display = 'none';
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => { if (btnRow) btnRow.style.display = ''; }, 500);
+      }, 150);
+    }
+
+    // Reset form
+    function resetForm() {
+      if (!confirm('Apakah Anda yakin ingin mengosongkan seluruh isian form? Semua data akan hilang.')) return;
+      document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+      document.querySelectorAll('input[type="text"]').forEach(inp => inp.value = '');
+      document.getElementById('exerciseSheet')?.scrollIntoView({ behavior: 'smooth' });
+      const btn = document.querySelector('.btn-reset');
+      if (btn) {
+        const original = btn.innerHTML;
+        btn.innerHTML = '✅ Form Dikosongkan';
+        btn.style.background = '#e8f5e9'; btn.style.borderColor = '#4caf50'; btn.style.color = '#2e7d32';
+        setTimeout(() => { btn.innerHTML = original; btn.style.background = ''; btn.style.borderColor = ''; btn.style.color = ''; }, 1800);
+      }
+    }
+
+    // Auto-save & load to localStorage
+    function autoSave() {
+      const data = {
+        nama: document.getElementById('nama')?.value || '',
+        perusahaan: document.getElementById('perusahaan')?.value || '',
+        departemen: document.getElementById('departemen')?.value || '',
+        problemUtama: document.getElementById('problemUtama')?.value || '',
+        problemAlasan: document.getElementById('problemAlasan')?.value || '',
+        goalStatement: document.getElementById('goalStatement')?.value || '',
+        smartCards: [],
+        timestamp: new Date().toISOString()
+      };
+      document.querySelectorAll('.smart-card textarea').forEach(ta => data.smartCards.push(ta.value || ''));
+      try { localStorage.setItem('smartGoalExercise_v2', JSON.stringify(data)); } catch (e) {}
+    }
+
+    function loadSavedData() {
+      try {
+        const saved = localStorage.getItem('smartGoalExercise_v2');
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        if (data.nama) document.getElementById('nama').value = data.nama;
+        if (data.perusahaan) document.getElementById('perusahaan').value = data.perusahaan;
+        if (data.departemen) document.getElementById('departemen').value = data.departemen;
+        if (data.problemUtama) document.getElementById('problemUtama').value = data.problemUtama;
+        if (data.problemAlasan) document.getElementById('problemAlasan').value = data.problemAlasan;
+        if (data.goalStatement) document.getElementById('goalStatement').value = data.goalStatement;
+        if (data.smartCards) {
+          const cards = document.querySelectorAll('.smart-card textarea');
+          cards.forEach((ta, i) => { if (data.smartCards[i] !== undefined) ta.value = data.smartCards[i]; });
+        }
+      } catch (e) {}
+    }
+
+    function attachAutoSave() {
+      let timer;
+      document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+        el.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(autoSave, 600); });
+      });
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveAsPDF(); }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'R') { e.preventDefault(); resetForm(); }
+    });
+
+    window.addEventListener('afterprint', () => {
+      const btnRow = document.querySelector('.btn-row');
+      if (btnRow) btnRow.style.display = '';
+    });
+
+    // Init
+    loadSavedData();
+    attachAutoSave();
+  </script>
+</body>
+</html>
